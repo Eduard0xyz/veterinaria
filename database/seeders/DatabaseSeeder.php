@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -15,11 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+    \App\Models\User::factory()->create(['name'=>'Veterinario','email'=>'vet@vet.com','rol'=>'veterinario']);
+    \App\Models\User::factory()->create(['name'=>'Propietario','email'=>'dueno@vet.com','rol'=>'propietario']);
     }
 }
