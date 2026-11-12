@@ -20,14 +20,18 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($turnos as $t)
+            @forelse ($turnos as $t)
                 <tr class="border-b border-zinc-700">
-                    <td class="p-2">{{ $t['mascota'] }}</td>
-                    <td class="p-2">{{ $t['fecha'] }}</td>
-                    <td class="p-2">{{ $t['motivo'] }}</td>
-                    <td class="p-2">{{ $t['estado'] }}</td>
+                    <td class="p-2">{{ $t->mascota->nombre }}</td>
+                    <td class="p-2">{{ date('d/m/Y', strtotime($t->fecha)) }}</td>
+                    <td class="p-2">{{ $t->motivo }}</td>
+                    <td class="p-2">{{ $t->estado }}</td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="4" class="p-2">No tienes turnos registrados.</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 </x-layouts::app>
