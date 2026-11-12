@@ -48,6 +48,16 @@ class User extends Authenticatable
         ];
     }
 
+    public function mascotas()
+    {
+        return $this->hasMany(Mascota::class);
+    }
+
+    public function turnos()
+    {
+        return $this->hasManyThrough(Turno::class, Mascota::class);
+    }
+
     /**
      * Get the user's initials
      */
