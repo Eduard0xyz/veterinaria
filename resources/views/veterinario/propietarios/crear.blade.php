@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Nuevo propietario')">
-    <h1 class="text-2xl font-bold">Registrar propietario</h1>
+    <h1 class="text-2xl font-bold text-acento">Registrar propietario</h1>
 
     <form method="POST" action="{{ route('veterinario.propietarios.guardar') }}" class="mt-4 max-w-md space-y-4">
         @csrf
@@ -28,6 +28,6 @@
             @error('correo') <p class="text-sm text-red-400">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit" class="rounded bg-zinc-700 px-4 py-2 text-white">Guardar</button>
+        <button type="submit" class="rounded bg-primario px-4 py-2 text-white">Guardar</button>
     </form>
 </x-layouts::app>

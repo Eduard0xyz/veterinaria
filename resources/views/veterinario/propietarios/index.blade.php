@@ -1,18 +1,18 @@
 <x-layouts::app :title="__('Propietarios')">
     <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-bold">Propietarios</h1>
-        <a href="{{ route('veterinario.propietarios.crear') }}" class="rounded bg-zinc-700 px-4 py-2 text-white">
+        <h1 class="text-2xl font-bold text-acento">Propietarios</h1>
+        <a href="{{ route('veterinario.propietarios.crear') }}" class="rounded bg-primario px-4 py-2 text-white">
             Nuevo propietario
         </a>
     </div>
 
     @if (session('ok'))
-        <p class="mt-4 rounded bg-green-600 p-2 text-white">{{ session('ok') }}</p>
+        <p class="mt-4 rounded bg-primario p-2 text-white">{{ session('ok') }}</p>
     @endif
 
     <table class="mt-4 w-full text-left text-sm">
         <thead>
-            <tr class="border-b border-zinc-500">
+            <tr class="bg-primario text-white">
                 <th class="p-2">Nombre</th>
                 <th class="p-2">DNI</th>
                 <th class="p-2">Teléfono</th>

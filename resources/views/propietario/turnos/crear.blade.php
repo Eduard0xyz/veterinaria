@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Solicitar turno')">
-    <h1 class="text-2xl font-bold">Solicitar turno</h1>
+    <h1 class="text-2xl font-bold text-acento">Solicitar turno</h1>
 
     <form method="POST" action="{{ route('propietario.turnos.guardar') }}" class="mt-4 max-w-md space-y-4">
         @csrf
@@ -27,6 +27,6 @@
             @error('motivo') <p class="text-sm text-red-400">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit" class="rounded bg-zinc-700 px-4 py-2 text-white">Enviar</button>
+        <button type="submit" class="rounded bg-primario px-4 py-2 text-white">Enviar</button>
     </form>
 </x-layouts::app>
