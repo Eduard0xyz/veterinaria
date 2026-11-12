@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Turno;
 use Illuminate\Http\Request;
 
 class PropietarioController extends Controller
@@ -13,17 +14,14 @@ class PropietarioController extends Controller
 
     public function turnos()
     {
-        $turnos = [
-            ['mascota' => 'Firulais', 'fecha' => '15/11/2026', 'motivo' => 'Vacunación', 'estado' => 'Confirmado'],
-            ['mascota' => 'Michi', 'fecha' => '20/11/2026', 'motivo' => 'Consulta general', 'estado' => 'Pendiente'],
-        ];
+        $turnos = auth()->user()->turnos;
 
         return view('propietario.turnos.index', compact('turnos'));
     }
 
     public function crearTurno()
     {
-        $mascotas = ['Firulais', 'Michi'];
+        $mascotas = auth()->user()->mascotas;
 
         return view('propietario.turnos.crear', compact('mascotas'));
     }
@@ -31,12 +29,20 @@ class PropietarioController extends Controller
     public function guardarTurno(Request $request)
     {
         $request->validate([
-            'mascota' => 'required',
+            'mascota_id' => 'required',
             'fecha' => 'required|date|after_or_equal:today',
             'motivo' => 'required|max:200',
         ]);
 
+        $mascota = auth()->user()->mascotas()->findOrFail($request->mascota_id);
+
+        Turno::create([
+            'mascota_id' => $mascota->id,
+            'fecha' => $request->fecha,
+            'motivo' => $request->motivo,
+        ]);
+
         return redirect()->route('propietario.turnos')
-            ->with('ok', 'Datos válidos. Todavía no se guardan en la base de datos.');
+            ->with('ok', 'Turno solicitado correctamente.');
     }
 }

@@ -6,13 +6,13 @@
 
         <div>
             <label>Mascota</label>
-            <select name="mascota" class="w-full rounded border border-zinc-400 bg-white p-2 text-black">
+            <select name="mascota_id" class="w-full rounded border border-zinc-400 bg-white p-2 text-black">
                 <option value="">Seleccione</option>
                 @foreach ($mascotas as $m)
-                    <option value="{{ $m }}" @selected(old('mascota') == $m)>{{ $m }}</option>
+                    <option value="{{ $m->id }}" @selected(old('mascota_id') == $m->id)>{{ $m->nombre }}</option>
                 @endforeach
             </select>
-            @error('mascota') <p class="text-sm text-red-400">{{ $message }}</p> @enderror
+            @error('mascota_id') <p class="text-sm text-red-400">{{ $message }}</p> @enderror
         </div>
 
         <div>
