@@ -16,6 +16,9 @@
                         <flux:sidebar.item icon="home" :href="route('veterinario.dashboard')" :current="request()->routeIs('veterinario.dashboard')" wire:navigate>
                             Dashboard
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="users" :href="route('veterinario.propietarios')" :current="request()->routeIs('veterinario.propietarios*')" wire:navigate>
+                            Propietarios
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
 
