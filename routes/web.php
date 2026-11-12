@@ -29,6 +29,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('propietario/dashboard', [PropietarioController::class, 'dashboard'])
         ->middleware('rol:propietario')
         ->name('propietario.dashboard');
+
+    Route::get('propietario/turnos', [PropietarioController::class, 'turnos'])
+        ->middleware('rol:propietario')
+        ->name('propietario.turnos');
+
+    Route::get('propietario/turnos/crear', [PropietarioController::class, 'crearTurno'])
+        ->middleware('rol:propietario')
+        ->name('propietario.turnos.crear');
+
+    Route::post('propietario/turnos', [PropietarioController::class, 'guardarTurno'])
+        ->middleware('rol:propietario')
+        ->name('propietario.turnos.guardar');
 });
 
 require __DIR__.'/settings.php';

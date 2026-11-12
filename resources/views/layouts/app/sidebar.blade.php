@@ -3,8 +3,8 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        <body class="min-h-screen bg-fondo text-texto">
+        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-700 bg-secundario">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
@@ -16,6 +16,9 @@
                         <flux:sidebar.item icon="home" :href="route('veterinario.dashboard')" :current="request()->routeIs('veterinario.dashboard')" wire:navigate>
                             Dashboard
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="users" :href="route('veterinario.propietarios')" :current="request()->routeIs('veterinario.propietarios*')" wire:navigate>
+                            Propietarios
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
 
@@ -23,6 +26,9 @@
                     <flux:sidebar.group heading="Propietario" class="grid">
                         <flux:sidebar.item icon="home" :href="route('propietario.dashboard')" :current="request()->routeIs('propietario.dashboard')" wire:navigate>
                             Dashboard
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="calendar" :href="route('propietario.turnos')" :current="request()->routeIs('propietario.turnos*')" wire:navigate>
+                            Mis turnos
                         </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
