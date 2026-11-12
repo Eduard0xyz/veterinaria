@@ -27,6 +27,9 @@
                         <flux:sidebar.item icon="home" :href="route('propietario.dashboard')" :current="request()->routeIs('propietario.dashboard')" wire:navigate>
                             Dashboard
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="calendar" :href="route('propietario.turnos')" :current="request()->routeIs('propietario.turnos*')" wire:navigate>
+                            Mis turnos
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
             </flux:sidebar.nav>
