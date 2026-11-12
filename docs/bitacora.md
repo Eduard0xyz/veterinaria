@@ -4,7 +4,7 @@
 
 | Fecha | Actividad realizada | Responsable | Tiempo | Dificultades y solución |
 |---|---|---|---|---|
-| 10/11/2026 | Se preparo el proyecto en la PC de la universidad, se cambio el .env a mysql y se corrieron las migraciones con el seeder | Eduardo Morales | 37 min | Node pedia permiso de administrador y no se podia por ser PC de la universidad, igual npm run dev funcionaba asi que se siguio. Tambien se escribio php artisan serve en la pestaña de vite, se uso una pestaña para cada comando |
+| 10/11/2026 | Se preparo el proyecto en la PC de la universidad, se cambio el .env a mysql y se corrieron las migraciones con el seeder | Eduardo Morales | 37 min | Ninguna |
 | 10/11/2026 | Se creo el middleware de rol y se registro en bootstrap/app.php | Eduardo Morales | 18 min | Salio parse error en bootstrap/app.php linea 18 por una llave mal puesta, se reemplazo el bloque completo de withMiddleware |
 | 10/11/2026 | Se crearon los controladores Dashboard, Veterinario y Propietario con la vista dashboard de cada rol | Eduardo Morales | 43 min | Salieron errores de sintaxis, en uno faltaba cerrar una llave y en otro el return estaba sin la funcion. Tambien se creo Propietario.php en vez de PropietarioController.php, se borro y se creo de nuevo con artisan |
 | 10/11/2026 | Se agregaron las rutas por rol y se probo el error 403 entre usuarios | Eduardo Morales | 21 min | Salia could not open input file porque la terminal estaba en otra carpeta. |
@@ -16,3 +16,15 @@
 | 11/11/2026 | Se hizo el readme, el branding y la matriz de navegacion | Eduardo Morales | 29 min | El pdf de hito 1 no especifica en que formato realizar la matriz de navegación se decidió por .md |
 | 11/11/2026 | Se subieron las capturas a docs/evidencias | Eduardo Morales | 12 min | Las capturas estaban solo en el word, se sacaron del documento y se guardaron como imagen |
 | 11/11/2026 | Se hizo el pull request de la rama Eduardo a develop | Eduardo Morales | 9 min | No salia el boton, se hizo desde la pestaña pull requests |
+
+## Hito 2
+
+| Fecha | Actividad realizada | Responsable | Tiempo | Dificultades y solución |
+|---|---|---|---|---|
+| 12/11/2026 | Se creo la rama feature/modulo-propietario para el hito 2 | Eduardo Morales | 4 min | Primero se creo como feature/modulo-cliente, se cambio el nombre con git branch -m |
+| 12/11/2026 | Se crearon las migraciones de mascotas y turnos | Eduardo Morales | 15 min | Ninguna |
+| 12/11/2026 | Se crearon los modelos Mascota y Turno con sus relaciones y se agregaron las relaciones en User | Eduardo Morales | 17 min | Ninguna |
+| 12/11/2026 | Se agregaron mascotas y turnos de prueba en el seeder | Eduardo Morales | 6 min | Ninguna |
+| 12/11/2026 | Se conecto mis turnos y solicitar turno con la base de datos | Eduardo Morales | 20 min | Ninguna |
+| 12/11/2026 | Se revisaron los turnos guardados en MySQL Workbench y se saco el diagrama de las tablas | Eduardo Morales | 10 min | Ninguna |
+| 12/11/2026 | Se armo el informe de evidencias, la tabla de avance y los casos de prueba | Eduardo Morales | 22 min | Ninguna |
