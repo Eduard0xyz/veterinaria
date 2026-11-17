@@ -26,9 +26,33 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('rol:veterinario')
         ->name('veterinario.propietarios.guardar');
 
+    Route::get('veterinario/mascotas', [VeterinarioController::class, 'mascotas'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.mascotas');
+
+    Route::get('veterinario/mascotas/crear', [VeterinarioController::class, 'crearMascota'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.mascotas.crear');
+
+    Route::post('veterinario/mascotas', [VeterinarioController::class, 'guardarMascota'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.mascotas.guardar');
+
+    Route::get('veterinario/agenda', [VeterinarioController::class, 'agenda'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.agenda');
+
+    Route::post('veterinario/agenda/{turno}', [VeterinarioController::class, 'cambiarEstado'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.agenda.estado');
+
     Route::get('propietario/dashboard', [PropietarioController::class, 'dashboard'])
         ->middleware('rol:propietario')
         ->name('propietario.dashboard');
+
+    Route::get('propietario/mascotas', [PropietarioController::class, 'mascotas'])
+        ->middleware('rol:propietario')
+        ->name('propietario.mascotas');
 
     Route::get('propietario/turnos', [PropietarioController::class, 'turnos'])
         ->middleware('rol:propietario')

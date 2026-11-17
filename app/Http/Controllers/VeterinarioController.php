@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Mascota;
+use App\Models\Turno;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class VeterinarioController extends Controller
@@ -11,13 +14,10 @@ class VeterinarioController extends Controller
         return view('veterinario.dashboard');
     }
 
+
     public function propietarios()
     {
-        $propietarios = [
-            ['nombre' => 'Carlos Ramos', 'dni' => '45213698', 'telefono' => '962145871', 'correo' => 'carlos@mail.com'],
-            ['nombre' => 'Lucía Torres', 'dni' => '70125489', 'telefono' => '987451236', 'correo' => 'lucia@mail.com'],
-            ['nombre' => 'Mario Vega', 'dni' => '41236987', 'telefono' => '951236478', 'correo' => 'mario@mail.com'],
-        ];
+        $propietarios = User::where('rol', 'propietario')->get();
 
         return view('veterinario.propietarios.index', compact('propietarios'));
     }
@@ -27,16 +27,78 @@ class VeterinarioController extends Controller
         return view('veterinario.propietarios.crear');
     }
 
+
     public function guardarPropietario(Request $request)
     {
         $request->validate([
             'nombre' => 'required|max:100',
-            'dni' => 'required|digits:8',
+            'dni' => 'required|digits:8|unique:users,dni',
             'telefono' => 'required|digits:9',
-            'correo' => 'required|email',
+            'correo' => 'required|email|unique:users,email',
+        ]);
+
+        User::create([
+            'name' => $request->nombre,
+            'dni' => $request->dni,
+            'telefono' => $request->telefono,
+            'email' => $request->correo,
+            'password' => $request->dni,
+            'rol' => 'propietario',
         ]);
 
         return redirect()->route('veterinario.propietarios')
-            ->with('ok', 'Datos válidos. Todavía no se guardan en la base de datos.');
+            ->with('ok', 'Propietario registrado correctamente.');
+    }
+
+    public function mascotas()
+    {
+        $mascotas = Mascota::with('user')->get();
+
+        return view('veterinario.mascotas.index', compact('mascotas'));
+    }
+
+    public function crearMascota()
+    {
+        $propietarios = User::where('rol', 'propietario')->get();
+
+        return view('veterinario.mascotas.crear', compact('propietarios'));
+    }
+
+
+    public function guardarMascota(Request $request)
+    {
+        $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'nombre' => 'required|max:100',
+            'especie' => 'required|max:50',
+            'raza' => 'required|max:50',
+            'fecha_nacimiento' => 'required|date|before_or_equal:today',
+        ]);
+
+        Mascota::create($request->only('user_id', 'nombre', 'especie', 'raza', 'fecha_nacimiento'));
+
+        return redirect()->route('veterinario.mascotas')
+            ->with('ok', 'Mascota registrada correctamente.');
+    }
+
+
+    public function agenda()
+    {
+        $turnos = Turno::with('mascota.user')->orderBy('fecha')->get();
+
+        return view('veterinario.agenda', compact('turnos'));
+    }
+
+
+    public function cambiarEstado(Request $request, Turno $turno)
+    {
+        $request->validate([
+            'estado' => 'required|in:Confirmado,Cancelado',
+        ]);
+
+        $turno->update(['estado' => $request->estado]);
+
+        return redirect()->route('veterinario.agenda')
+            ->with('ok', 'El turno quedo ' . strtolower($request->estado) . '.');
     }
 }

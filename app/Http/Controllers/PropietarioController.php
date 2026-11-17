@@ -12,6 +12,13 @@ class PropietarioController extends Controller
         return view('propietario.dashboard');
     }
 
+    public function mascotas()
+    {
+        $mascotas = auth()->user()->mascotas;
+
+        return view('propietario.mascotas', compact('mascotas'));
+    }
+
     public function turnos()
     {
         $turnos = auth()->user()->turnos;
