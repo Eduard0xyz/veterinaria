@@ -28,3 +28,14 @@
 | 12/11/2026 | Se conecto mis turnos y solicitar turno con la base de datos | Eduardo Morales | 20 min | Ninguna |
 | 12/11/2026 | Se revisaron los turnos guardados en MySQL Workbench y se saco el diagrama de las tablas | Eduardo Morales | 10 min | Ninguna |
 | 12/11/2026 | Se armo el informe de evidencias, la tabla de avance y los casos de prueba | Eduardo Morales | 22 min | Ninguna |
+
+## Hito 3
+
+| Fecha | Actividad realizada | Responsable | Tiempo | Dificultades y solución |
+|---|---|---|---|---|
+| 17/11/2026 | Se creo la rama feature/modulo-veterinario y se agrego dni y telefono a los usuarios | Eduardo Morales | 14 min | Ninguna |
+| 17/11/2026 | Se conecto propietarios del veterinario con la base de datos | Eduardo Morales | 21 min | Ninguna |
+| 17/11/2026 | Se agrego el registro de mascotas para el veterinario | Eduardo Morales | 26 min | No existia la carpeta mascotas en las vistas, se creo dentro de veterinario |
+| 17/11/2026 | Se agrego la agenda con confirmar y cancelar turnos | Eduardo Morales | 19 min | Ninguna |
+| 17/11/2026 | Se agrego mis mascotas del propietario y las opciones del menu | Eduardo Morales | 11 min | Las pantallas salieron sin colores porque no estaba corriendo npm run dev, se ejecuto en otra pestaña |
+| 17/11/2026 | Se genero el script de la base de datos con mysqldump | Eduardo Morales | 7 min | Ninguna |
