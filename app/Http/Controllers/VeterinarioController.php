@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\User;
 
 use Illuminate\Http\Request;
 
@@ -13,11 +14,7 @@ class VeterinarioController extends Controller
 
     public function propietarios()
     {
-        $propietarios = [
-            ['nombre' => 'Carlos Ramos', 'dni' => '45213698', 'telefono' => '962145871', 'correo' => 'carlos@mail.com'],
-            ['nombre' => 'Lucía Torres', 'dni' => '70125489', 'telefono' => '987451236', 'correo' => 'lucia@mail.com'],
-            ['nombre' => 'Mario Vega', 'dni' => '41236987', 'telefono' => '951236478', 'correo' => 'mario@mail.com'],
-        ];
+        $propietarios = User::where('rol', 'propietario')->get();
 
         return view('veterinario.propietarios.index', compact('propietarios'));
     }
@@ -31,12 +28,21 @@ class VeterinarioController extends Controller
     {
         $request->validate([
             'nombre' => 'required|max:100',
-            'dni' => 'required|digits:8',
+            'dni' => 'required|digits:8|unique:users,dni',
             'telefono' => 'required|digits:9',
-            'correo' => 'required|email',
+            'correo' => 'required|email|unique:users,email',
+        ]);
+
+        User::create([
+            'name' => $request->nombre,
+            'dni' => $request->dni,
+            'telefono' => $request->telefono,
+            'email' => $request->correo,
+            'password' => $request->dni,
+            'rol' => 'propietario',
         ]);
 
         return redirect()->route('veterinario.propietarios')
-            ->with('ok', 'Datos válidos. Todavía no se guardan en la base de datos.');
+            ->with('ok', 'Propietario registrado correctamente.');
     }
 }

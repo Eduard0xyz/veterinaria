@@ -22,10 +22,10 @@
         <tbody>
             @foreach ($propietarios as $p)
                 <tr class="border-b border-zinc-700">
-                    <td class="p-2">{{ $p['nombre'] }}</td>
-                    <td class="p-2">{{ $p['dni'] }}</td>
-                    <td class="p-2">{{ $p['telefono'] }}</td>
-                    <td class="p-2">{{ $p['correo'] }}</td>
+                    <td class="p-2">{{ $p->name }}</td>
+                    <td class="p-2">{{ $p->dni }}</td>
+                    <td class="p-2">{{ $p->telefono }}</td>
+                    <td class="p-2">{{ $p->email }}</td>
                 </tr>
             @endforeach
         </tbody>
