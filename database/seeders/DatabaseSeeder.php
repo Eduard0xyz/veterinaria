@@ -11,9 +11,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::factory()->create(['name' => 'Veterinario', 'email' => 'vet@vet.com', 'rol' => 'veterinario']);
+        User::factory()->create(['name' => 'Veterinario', 'email' => 'vet@vet.com', 'rol' => 'veterinario', 'dni' => '40123456', 'telefono' => '962111222']);
 
-        $dueno = User::factory()->create(['name' => 'Propietario', 'email' => 'dueno@vet.com', 'rol' => 'propietario']);
+        $dueno = User::factory()->create(['name' => 'Propietario', 'email' => 'dueno@vet.com', 'rol' => 'propietario', 'dni' => '45213698', 'telefono' => '962145871']);
 
         $firulais = Mascota::create([
             'user_id' => $dueno->id,
