@@ -22,6 +22,9 @@
                         <flux:sidebar.item icon="heart" :href="route('veterinario.mascotas')" :current="request()->routeIs('veterinario.mascotas*')" wire:navigate>
                             Mascotas
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="calendar" :href="route('veterinario.agenda')" :current="request()->routeIs('veterinario.agenda*')" wire:navigate>
+                            Agenda
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
 
@@ -29,6 +32,9 @@
                     <flux:sidebar.group heading="Propietario" class="grid">
                         <flux:sidebar.item icon="home" :href="route('propietario.dashboard')" :current="request()->routeIs('propietario.dashboard')" wire:navigate>
                             Dashboard
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="heart" :href="route('propietario.mascotas')" :current="request()->routeIs('propietario.mascotas')" wire:navigate>
+                            Mis mascotas
                         </flux:sidebar.item>
                         <flux:sidebar.item icon="calendar" :href="route('propietario.turnos')" :current="request()->routeIs('propietario.turnos*')" wire:navigate>
                             Mis turnos
@@ -42,6 +48,7 @@
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
+        <!-- Mobile User Menu -->
         <flux:header class="lg:hidden">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
