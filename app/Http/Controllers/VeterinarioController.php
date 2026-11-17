@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mascota;
+use App\Models\Turno;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -12,6 +13,7 @@ class VeterinarioController extends Controller
     {
         return view('veterinario.dashboard');
     }
+
 
     public function propietarios()
     {
@@ -24,6 +26,7 @@ class VeterinarioController extends Controller
     {
         return view('veterinario.propietarios.crear');
     }
+
 
     public function guardarPropietario(Request $request)
     {
@@ -76,5 +79,26 @@ class VeterinarioController extends Controller
 
         return redirect()->route('veterinario.mascotas')
             ->with('ok', 'Mascota registrada correctamente.');
+    }
+
+
+    public function agenda()
+    {
+        $turnos = Turno::with('mascota.user')->orderBy('fecha')->get();
+
+        return view('veterinario.agenda', compact('turnos'));
+    }
+
+
+    public function cambiarEstado(Request $request, Turno $turno)
+    {
+        $request->validate([
+            'estado' => 'required|in:Confirmado,Cancelado',
+        ]);
+
+        $turno->update(['estado' => $request->estado]);
+
+        return redirect()->route('veterinario.agenda')
+            ->with('ok', 'El turno quedo ' . strtolower($request->estado) . '.');
     }
 }
