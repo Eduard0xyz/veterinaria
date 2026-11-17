@@ -3,7 +3,7 @@
     <head>
         @include('partials.head')
     </head>
-        <body class="min-h-screen bg-fondo text-texto">
+    <body class="min-h-screen bg-fondo text-texto">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-700 bg-secundario">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
@@ -18,6 +18,9 @@
                         </flux:sidebar.item>
                         <flux:sidebar.item icon="users" :href="route('veterinario.propietarios')" :current="request()->routeIs('veterinario.propietarios*')" wire:navigate>
                             Propietarios
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="heart" :href="route('veterinario.mascotas')" :current="request()->routeIs('veterinario.mascotas*')" wire:navigate>
+                            Mascotas
                         </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
@@ -39,7 +42,6 @@
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
-        <!-- Mobile User Menu -->
         <flux:header class="lg:hidden">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
