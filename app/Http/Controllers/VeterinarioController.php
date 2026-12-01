@@ -13,7 +13,17 @@ class VeterinarioController extends Controller
 {
     public function dashboard()
     {
-        return view('veterinario.dashboard');
+        $propietarios = User::where('rol', 'propietario')->count();
+        $mascotas = Mascota::count();
+        $pendientes = Turno::where('estado', 'Pendiente')->count();
+        $proximos = Turno::with('mascota.user')
+            ->where('estado', 'Confirmado')
+            ->where('fecha', '>=', today())
+            ->orderBy('fecha')
+            ->take(5)
+            ->get();
+
+        return view('veterinario.dashboard', compact('propietarios', 'mascotas', 'pendientes', 'proximos'));
     }
 
     public function propietarios()

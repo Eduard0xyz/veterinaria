@@ -9,7 +9,18 @@ class PropietarioController extends Controller
 {
     public function dashboard()
     {
-        return view('propietario.dashboard');
+        $mascotas = auth()->user()->mascotas()->count();
+        $turnos = auth()->user()->turnos()
+            ->where('fecha', '>=', today())
+            ->where('estado', '!=', 'Cancelado')
+            ->orderBy('fecha')
+            ->get();
+        $recordatorios = auth()->user()->recordatorios()
+            ->where('fecha', '>=', today())
+            ->orderBy('fecha')
+            ->get();
+
+        return view('propietario.dashboard', compact('mascotas', 'turnos', 'recordatorios'));
     }
 
     public function mascotas()
