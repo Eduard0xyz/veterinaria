@@ -1,14 +1,5 @@
 # Sistema de Gestión de Clínica Veterinaria
 
-Proyecto del curso Lenguaje de Programación III de la Universidad de Huánuco. Es una aplicacion web en Laravel con MySQL para manejar propietarios, mascotas y turnos.
-
-## Que se necesita
-
-- PHP 8.3 o mas
-- Composer
-- Node.js y npm
-- MySQL (se uso Laragon)
-
 ## Como instalarlo
 
 1. Clonar el repositorio y entrar a la carpeta
@@ -58,12 +49,3 @@ php artisan serve
 | Propietario | dueno@vet.com | password |
 
 Son solo usuarios para probar el sistema. Los propietarios que registra el veterinario entran con su correo y su DNI como contraseña.
-
-## Que hace el sistema
-
-- Veterinario: registrar propietarios, registrar mascotas y ver la agenda para confirmar o cancelar turnos
-- Propietario: ver sus mascotas, solicitar turnos y ver el estado de sus turnos
-
-## Documentos
-
-En la carpeta `docs` esta la bitacora, la paleta de colores, la matriz de navegacion y las capturas en `docs/evidencias`. Los documentos de cada hito estan en `docs/hito2` y `docs/Hito3`.
