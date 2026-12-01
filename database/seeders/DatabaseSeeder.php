@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Atencion;
 use App\Models\Mascota;
+use App\Models\Recordatorio;
 use App\Models\Turno;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -31,17 +33,42 @@ class DatabaseSeeder extends Seeder
             'fecha_nacimiento' => '2023-07-02',
         ]);
 
-        Turno::create([
+        $turno = Turno::create([
             'mascota_id' => $firulais->id,
             'fecha' => '2026-11-15',
+            'tipo' => 'Consulta',
             'motivo' => 'Vacunación',
-            'estado' => 'Confirmado',
+            'estado' => 'Atendido',
+        ]);
+
+        Atencion::create([
+            'turno_id' => $turno->id,
+            'mascota_id' => $firulais->id,
+            'diagnostico' => 'Paciente sano, peso adecuado.',
+            'tratamiento' => 'Vacuna antirrábica 1 ml.',
+            'receta' => 'Drontal Plus 1 tableta, repetir en 3 meses.',
         ]);
 
         Turno::create([
             'mascota_id' => $michi->id,
-            'fecha' => '2026-11-20',
+            'fecha' => '2026-12-10',
+            'tipo' => 'Consulta',
             'motivo' => 'Consulta general',
+        ]);
+
+        Turno::create([
+            'mascota_id' => $firulais->id,
+            'fecha' => '2026-12-15',
+            'tipo' => 'Cirugía',
+            'motivo' => 'Limpieza dental',
+            'estado' => 'Confirmado',
+        ]);
+
+        Recordatorio::create([
+            'mascota_id' => $firulais->id,
+            'tipo' => 'Desparasitación',
+            'fecha' => '2027-02-15',
+            'nota' => 'Traer en ayunas.',
         ]);
     }
 }
