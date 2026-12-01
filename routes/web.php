@@ -74,6 +74,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('rol:veterinario')
         ->name('veterinario.mascotas.historial');
 
+    Route::get('veterinario/recordatorios', [VeterinarioController::class, 'recordatorios'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.recordatorios');
+
+    Route::post('veterinario/recordatorios', [VeterinarioController::class, 'guardarRecordatorio'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.recordatorios.guardar');
+
     Route::get('propietario/dashboard', [PropietarioController::class, 'dashboard'])
         ->middleware('rol:propietario')
         ->name('propietario.dashboard');
@@ -93,6 +101,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('propietario/turnos', [PropietarioController::class, 'guardarTurno'])
         ->middleware('rol:propietario')
         ->name('propietario.turnos.guardar');
+
+    Route::get('propietario/turnos/{id}/receta', [PropietarioController::class, 'receta'])
+        ->middleware('rol:propietario')
+        ->name('propietario.turnos.receta');
+
+    Route::get('propietario/recordatorios', [PropietarioController::class, 'recordatorios'])
+        ->middleware('rol:propietario')
+        ->name('propietario.recordatorios');
 });
 
 require __DIR__.'/settings.php';
