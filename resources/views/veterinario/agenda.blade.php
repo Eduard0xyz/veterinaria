@@ -37,6 +37,10 @@
                                 <button type="submit" class="rounded bg-red-700 px-2 py-1 text-white">Cancelar</button>
                             </form>
                         @endif
+                        @if ($t->estado == 'Confirmado')
+                            <a href="{{ route('veterinario.turnos.atender', $t) }}" class="rounded bg-acento px-2 py-1 text-black">Atender</a>
+                        @endif
+                        <a href="{{ route('veterinario.mascotas.historial', $t->mascota) }}" class="rounded bg-zinc-600 px-2 py-1 text-white">Historial</a>
                     </td>
                 </tr>
             @empty

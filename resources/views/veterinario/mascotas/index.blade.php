@@ -18,6 +18,7 @@
                 <th class="p-2">Raza</th>
                 <th class="p-2">Nacimiento</th>
                 <th class="p-2">Propietario</th>
+                <th class="p-2"></th>
             </tr>
         </thead>
         <tbody>
@@ -28,10 +29,13 @@
                     <td class="p-2">{{ $m->raza }}</td>
                     <td class="p-2">{{ date('d/m/Y', strtotime($m->fecha_nacimiento)) }}</td>
                     <td class="p-2">{{ $m->user->name }}</td>
+                    <td class="p-2">
+                        <a href="{{ route('veterinario.mascotas.historial', $m) }}" class="rounded bg-zinc-600 px-2 py-1 text-white">Historial</a>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="p-2">No hay mascotas registradas.</td>
+                    <td colspan="6" class="p-2">No hay mascotas registradas.</td>
                 </tr>
             @endforelse
         </tbody>

@@ -46,6 +46,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('rol:veterinario')
         ->name('veterinario.agenda.estado');
 
+    Route::get('veterinario/turnos/{turno}/atender', [VeterinarioController::class, 'atender'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.turnos.atender');
+
+    Route::post('veterinario/turnos/{turno}/atender', [VeterinarioController::class, 'guardarAtencion'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.turnos.guardarAtencion');
+
+    Route::get('veterinario/mascotas/{mascota}/historial', [VeterinarioController::class, 'historial'])
+        ->middleware('rol:veterinario')
+        ->name('veterinario.mascotas.historial');
+
     Route::get('propietario/dashboard', [PropietarioController::class, 'dashboard'])
         ->middleware('rol:propietario')
         ->name('propietario.dashboard');

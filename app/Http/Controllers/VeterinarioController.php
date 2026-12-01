@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Atencion;
 use App\Models\Mascota;
 use App\Models\Turno;
 use App\Models\User;
@@ -14,7 +15,6 @@ class VeterinarioController extends Controller
         return view('veterinario.dashboard');
     }
 
-
     public function propietarios()
     {
         $propietarios = User::where('rol', 'propietario')->get();
@@ -26,7 +26,6 @@ class VeterinarioController extends Controller
     {
         return view('veterinario.propietarios.crear');
     }
-
 
     public function guardarPropietario(Request $request)
     {
@@ -64,7 +63,6 @@ class VeterinarioController extends Controller
         return view('veterinario.mascotas.crear', compact('propietarios'));
     }
 
-
     public function guardarMascota(Request $request)
     {
         $request->validate([
@@ -81,14 +79,12 @@ class VeterinarioController extends Controller
             ->with('ok', 'Mascota registrada correctamente.');
     }
 
-
     public function agenda()
     {
         $turnos = Turno::with('mascota.user')->orderBy('fecha')->get();
 
         return view('veterinario.agenda', compact('turnos'));
     }
-
 
     public function cambiarEstado(Request $request, Turno $turno)
     {
@@ -100,5 +96,44 @@ class VeterinarioController extends Controller
 
         return redirect()->route('veterinario.agenda')
             ->with('ok', 'El turno quedo ' . strtolower($request->estado) . '.');
+    }
+
+    public function atender(Turno $turno)
+    {
+        return view('veterinario.turnos.atender', compact('turno'));
+    }
+
+    public function guardarAtencion(Request $request, Turno $turno)
+    {
+        if ($turno->estado != 'Confirmado') {
+            return redirect()->route('veterinario.agenda')
+                ->with('ok', 'Solo se pueden atender turnos confirmados.');
+        }
+
+        $request->validate([
+            'diagnostico' => 'required|max:500',
+            'tratamiento' => 'required|max:500',
+            'receta' => 'nullable|max:500',
+        ]);
+
+        Atencion::create([
+            'turno_id' => $turno->id,
+            'mascota_id' => $turno->mascota_id,
+            'diagnostico' => $request->diagnostico,
+            'tratamiento' => $request->tratamiento,
+            'receta' => $request->receta,
+        ]);
+
+        $turno->update(['estado' => 'Atendido']);
+
+        return redirect()->route('veterinario.mascotas.historial', $turno->mascota_id)
+            ->with('ok', 'Atención registrada correctamente.');
+    }
+
+    public function historial(Mascota $mascota)
+    {
+        $atenciones = $mascota->atenciones()->latest()->get();
+
+        return view('veterinario.mascotas.historial', compact('mascota', 'atenciones'));
     }
 }
