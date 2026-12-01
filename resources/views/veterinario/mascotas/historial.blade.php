@@ -20,5 +20,7 @@
         @endforelse
     </div>
 
-    <a href="{{ route('veterinario.agenda') }}" class="mt-4 inline-block rounded bg-zinc-600 px-4 py-2 text-white">Volver a la agenda</a>
+    <div class="mt-4">
+        <a href="{{ route('veterinario.agenda') }}" class="rounded bg-zinc-600 px-4 py-2 text-white">Volver a la agenda</a>
+    </div>
 </x-layouts::app>
