@@ -16,6 +16,48 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- Current Database: `veterinaria`
+--
+
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `veterinaria` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+
+USE `veterinaria`;
+
+--
+-- Table structure for table `atenciones`
+--
+
+DROP TABLE IF EXISTS `atenciones`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `atenciones` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `turno_id` bigint unsigned NOT NULL,
+  `mascota_id` bigint unsigned NOT NULL,
+  `diagnostico` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tratamiento` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `receta` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `atenciones_turno_id_foreign` (`turno_id`),
+  KEY `atenciones_mascota_id_foreign` (`mascota_id`),
+  CONSTRAINT `atenciones_mascota_id_foreign` FOREIGN KEY (`mascota_id`) REFERENCES `mascotas` (`id`),
+  CONSTRAINT `atenciones_turno_id_foreign` FOREIGN KEY (`turno_id`) REFERENCES `turnos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `atenciones`
+--
+
+LOCK TABLES `atenciones` WRITE;
+/*!40000 ALTER TABLE `atenciones` DISABLE KEYS */;
+INSERT INTO `atenciones` VALUES (1,1,1,'Paciente sano, peso adecuado.','Vacuna antirrábica 1 ml.','Drontal Plus 1 tableta, repetir en 3 meses.','2026-12-02 02:11:35','2026-12-02 02:11:35');
+/*!40000 ALTER TABLE `atenciones` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `cache`
 --
 
@@ -37,7 +79,7 @@ CREATE TABLE `cache` (
 
 LOCK TABLES `cache` WRITE;
 /*!40000 ALTER TABLE `cache` DISABLE KEYS */;
-INSERT INTO `cache` VALUES ('laravel-cache-5745c28ae390e044a574ca3f27646b2b','i:1;',1794951572),('laravel-cache-5745c28ae390e044a574ca3f27646b2b:timer','i:1794951572;',1794951572),('laravel-cache-b046de472a7516c10a67dbd818653a33','i:1;',1794950466),('laravel-cache-b046de472a7516c10a67dbd818653a33:timer','i:1794950466;',1794950466);
+INSERT INTO `cache` VALUES ('laravel-cache-b046de472a7516c10a67dbd818653a33','i:1;',1796159572),('laravel-cache-b046de472a7516c10a67dbd818653a33:timer','i:1796159572;',1796159572);
 /*!40000 ALTER TABLE `cache` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -175,7 +217,7 @@ CREATE TABLE `mascotas` (
   PRIMARY KEY (`id`),
   KEY `mascotas_user_id_foreign` (`user_id`),
   CONSTRAINT `mascotas_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -184,7 +226,7 @@ CREATE TABLE `mascotas` (
 
 LOCK TABLES `mascotas` WRITE;
 /*!40000 ALTER TABLE `mascotas` DISABLE KEYS */;
-INSERT INTO `mascotas` VALUES (1,2,'Firulais','Perro','Mestizo','2022-03-15','2026-11-18 02:16:00','2026-11-18 02:16:00'),(2,2,'Michi','Gato','Siamés','2023-07-02','2026-11-18 02:16:00','2026-11-18 02:16:00'),(3,3,'Toby','Canino','Desconocido','2026-05-13','2026-11-18 02:31:09','2026-11-18 02:31:09');
+INSERT INTO `mascotas` VALUES (1,2,'Firulais','Perro','Mestizo','2022-03-15','2026-12-02 02:11:35','2026-12-02 02:11:35'),(2,2,'Michi','Gato','Siamés','2023-07-02','2026-12-02 02:11:35','2026-12-02 02:11:35');
 /*!40000 ALTER TABLE `mascotas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -200,7 +242,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -209,7 +251,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_11_12_101700_create_mascotas_table',1),(7,'2026_11_12_101710_create_turnos_table',1),(8,'2026_11_17_211404_add_dni_telefono_to_users_table',1);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_11_12_101700_create_mascotas_table',1),(7,'2026_11_12_101710_create_turnos_table',1),(8,'2026_11_17_211404_add_dni_telefono_to_users_table',1),(9,'2026_12_01_141705_create_atenciones_table',1),(10,'2026_12_01_143828_add_tipo_to_turnos_table',1),(11,'2026_12_01_201749_create_recordatorios_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -270,6 +312,37 @@ LOCK TABLES `password_reset_tokens` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `recordatorios`
+--
+
+DROP TABLE IF EXISTS `recordatorios`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `recordatorios` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `mascota_id` bigint unsigned NOT NULL,
+  `tipo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fecha` date NOT NULL,
+  `nota` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `recordatorios_mascota_id_foreign` (`mascota_id`),
+  CONSTRAINT `recordatorios_mascota_id_foreign` FOREIGN KEY (`mascota_id`) REFERENCES `mascotas` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `recordatorios`
+--
+
+LOCK TABLES `recordatorios` WRITE;
+/*!40000 ALTER TABLE `recordatorios` DISABLE KEYS */;
+INSERT INTO `recordatorios` VALUES (1,1,'Desparasitación','2027-02-15','Traer en ayunas.','2026-12-02 02:11:35','2026-12-02 02:11:35');
+/*!40000 ALTER TABLE `recordatorios` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `sessions`
 --
 
@@ -295,7 +368,7 @@ CREATE TABLE `sessions` (
 
 LOCK TABLES `sessions` WRITE;
 /*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
-INSERT INTO `sessions` VALUES ('PmUoJeAUmbzekzrfz3rjkfMhmLYpNV4HBQ6kRSKl',2,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','eyJfdG9rZW4iOiJzVjU4VUVVT25uUDVuUWxmcHl5Tmt0ZFpPWWVubktsZ01URGZNdFFsIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3Byb3BpZXRhcmlvXC90dXJub3MiLCJyb3V0ZSI6InByb3BpZXRhcmlvLnR1cm5vcyJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MiwicGFzc3dvcmRfaGFzaF93ZWIiOiI3ZTE0NDBhYzM4M2EzMTNlNmVmMDZhYWQ1ODJkNzMxZTkwYjhjOTJjYWUzNTIwZWJmNGI4NmE2OGRjZjViNDE5In0=',1794951683);
+INSERT INTO `sessions` VALUES ('lWWIXPSEaH8PmUhMO89ixo3cijjQz1q6EfDfYfHa',1,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','eyJfdG9rZW4iOiJHMlIwd3RrU2VETkprRnBoRzdvTkhIR2hsNXJpWWwwQmk4NFlyUW8yIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC92ZXRlcmluYXJpb1wvcmVjb3JkYXRvcmlvcyIsInJvdXRlIjoidmV0ZXJpbmFyaW8ucmVjb3JkYXRvcmlvcyJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6ImQyZGUwMDZmNTcyM2RiZjc0OGU2MWJjNTYxNmYyM2I1NDcyM2YwNGRmYTcxMmNkY2M3YTQyY2QxYzc2YzlhOGEifQ==',1796159532);
 /*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -310,6 +383,7 @@ CREATE TABLE `turnos` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `mascota_id` bigint unsigned NOT NULL,
   `fecha` date NOT NULL,
+  `tipo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Consulta',
   `motivo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `estado` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Pendiente',
   `created_at` timestamp NULL DEFAULT NULL,
@@ -317,7 +391,7 @@ CREATE TABLE `turnos` (
   PRIMARY KEY (`id`),
   KEY `turnos_mascota_id_foreign` (`mascota_id`),
   CONSTRAINT `turnos_mascota_id_foreign` FOREIGN KEY (`mascota_id`) REFERENCES `mascotas` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -326,7 +400,7 @@ CREATE TABLE `turnos` (
 
 LOCK TABLES `turnos` WRITE;
 /*!40000 ALTER TABLE `turnos` DISABLE KEYS */;
-INSERT INTO `turnos` VALUES (1,1,'2026-11-15','Vacunación','Confirmado','2026-11-18 02:16:00','2026-11-18 02:16:00'),(2,2,'2026-11-20','Consulta general','Confirmado','2026-11-18 02:16:00','2026-11-18 02:38:08');
+INSERT INTO `turnos` VALUES (1,1,'2026-11-15','Consulta','Vacunación','Atendido','2026-12-02 02:11:35','2026-12-02 02:11:35'),(2,2,'2026-12-10','Consulta','Consulta general','Pendiente','2026-12-02 02:11:35','2026-12-02 02:11:35'),(3,1,'2026-12-15','Cirugía','Limpieza dental','Confirmado','2026-12-02 02:11:35','2026-12-02 02:11:35');
 /*!40000 ALTER TABLE `turnos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -355,7 +429,7 @@ CREATE TABLE `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
   UNIQUE KEY `users_dni_unique` (`dni`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -364,7 +438,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Veterinario','vet@vet.com','2026-11-18 02:16:00','$2y$12$Ya5yjJg8.EcImsSDIeZrkO/h1VE7F4WYeHHtAQ1x3w5kg4n/Wb4vi',NULL,NULL,NULL,'veterinario','UuqsMYgZgoDvCmEytHMFzbf1QUPrh7N2pgZykZBiR2gDPxxqiHw4WnHh1zif','2026-11-18 02:16:00','2026-11-18 02:16:00','40123456','962111222'),(2,'Propietario','dueno@vet.com','2026-11-18 02:16:00','$2y$12$Ya5yjJg8.EcImsSDIeZrkO/h1VE7F4WYeHHtAQ1x3w5kg4n/Wb4vi',NULL,NULL,NULL,'propietario','4R4n2gz70mhEHAbOxRm7lCBnBLu4WjQoImSeWEV2yiRWMQEjEioTVNzqTsf5','2026-11-18 02:16:00','2026-11-18 02:16:00','45213698','962145871'),(3,'eduardo','edu.lalo505@gmail.com',NULL,'$2y$12$KTKVDbjP3yKtGWpCTxjwq.sxnT1fZiTmwcsOsESV9H8uQtYE5sNii',NULL,NULL,NULL,'propietario',NULL,'2026-11-18 02:20:58','2026-11-18 02:20:58','73189147','923637486');
+INSERT INTO `users` VALUES (1,'Veterinario','vet@vet.com','2026-12-02 02:11:34','$2y$12$czKNGFv.ejOiWxeObcMJUupo34PHEs0Khg/qEHnm3Ol7u6Vx7USfy',NULL,NULL,NULL,'veterinario','1CIPvduKK5','2026-12-02 02:11:35','2026-12-02 02:11:35','40123456','962111222'),(2,'Propietario','dueno@vet.com','2026-12-02 02:11:35','$2y$12$czKNGFv.ejOiWxeObcMJUupo34PHEs0Khg/qEHnm3Ol7u6Vx7USfy',NULL,NULL,NULL,'propietario','HVIEwjzAIR','2026-12-02 02:11:35','2026-12-02 02:11:35','45213698','962145871');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -377,4 +451,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-17 16:42:24
+-- Dump completed on 2026-12-01 16:14:01
