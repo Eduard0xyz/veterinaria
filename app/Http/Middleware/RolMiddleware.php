@@ -8,16 +8,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RolMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next, string  $rol): Response
+    public function handle(Request $request, Closure $next, string $rol): Response
     {
         if ($request->user()->rol !== $rol) {
-        abort(403);
-    }
+            abort(403);
+        }
+
         return $next($request);
     }
 }
