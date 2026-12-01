@@ -17,4 +17,8 @@ class Mascota extends Model
     {
         return $this->hasMany(Turno::class);
     }
+        public function atenciones()
+    {
+        return $this->hasMany(Atencion::class);
+    }
 }
