@@ -98,6 +98,62 @@ class VeterinarioController extends Controller
             ->with('ok', 'El turno quedo ' . strtolower($request->estado) . '.');
     }
 
+    public function crearTurno()
+    {
+        $mascotas = Mascota::with('user')->get();
+
+        return view('veterinario.turnos.crear', compact('mascotas'));
+    }
+
+    public function guardarTurno(Request $request)
+    {
+        $request->validate([
+            'mascota_id' => 'required|exists:mascotas,id',
+            'fecha' => 'required|date|after_or_equal:today',
+            'tipo' => 'required|in:Consulta,Cirugía',
+            'motivo' => 'required|max:200',
+        ]);
+
+        Turno::create([
+            'mascota_id' => $request->mascota_id,
+            'fecha' => $request->fecha,
+            'tipo' => $request->tipo,
+            'motivo' => $request->motivo,
+            'estado' => 'Confirmado',
+        ]);
+
+        return redirect()->route('veterinario.agenda')
+            ->with('ok', 'Turno programado correctamente.');
+    }
+
+    public function editarTurno(Turno $turno)
+    {
+        return view('veterinario.turnos.editar', compact('turno'));
+    }
+
+    public function actualizarTurno(Request $request, Turno $turno)
+    {
+        if ($turno->estado == 'Atendido' || $turno->estado == 'Cancelado') {
+            return redirect()->route('veterinario.agenda')
+                ->with('ok', 'Solo se pueden modificar turnos pendientes o confirmados.');
+        }
+
+        $request->validate([
+            'fecha' => 'required|date|after_or_equal:today',
+            'tipo' => 'required|in:Consulta,Cirugía',
+            'motivo' => 'required|max:200',
+        ]);
+
+        $turno->update([
+            'fecha' => $request->fecha,
+            'tipo' => $request->tipo,
+            'motivo' => $request->motivo,
+        ]);
+
+        return redirect()->route('veterinario.agenda')
+            ->with('ok', 'Turno modificado correctamente.');
+    }
+
     public function atender(Turno $turno)
     {
         return view('veterinario.turnos.atender', compact('turno'));
