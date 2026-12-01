@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Atencion;
 use App\Models\Mascota;
+use App\Models\Recordatorio;
 use App\Models\Turno;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -191,5 +192,28 @@ class VeterinarioController extends Controller
         $atenciones = $mascota->atenciones()->latest()->get();
 
         return view('veterinario.mascotas.historial', compact('mascota', 'atenciones'));
+    }
+
+    public function recordatorios()
+    {
+        $recordatorios = Recordatorio::with('mascota.user')->orderBy('fecha')->get();
+        $mascotas = Mascota::with('user')->get();
+
+        return view('veterinario.recordatorios', compact('recordatorios', 'mascotas'));
+    }
+
+    public function guardarRecordatorio(Request $request)
+    {
+        $request->validate([
+            'mascota_id' => 'required|exists:mascotas,id',
+            'tipo' => 'required|in:Vacunación,Desparasitación',
+            'fecha' => 'required|date|after_or_equal:today',
+            'nota' => 'nullable|max:200',
+        ]);
+
+        Recordatorio::create($request->only('mascota_id', 'tipo', 'fecha', 'nota'));
+
+        return redirect()->route('veterinario.recordatorios')
+            ->with('ok', 'Recordatorio registrado correctamente.');
     }
 }

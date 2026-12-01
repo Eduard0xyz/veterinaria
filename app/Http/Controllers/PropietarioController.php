@@ -52,4 +52,22 @@ class PropietarioController extends Controller
         return redirect()->route('propietario.turnos')
             ->with('ok', 'Turno solicitado correctamente.');
     }
+
+    public function receta($id)
+    {
+        $turno = auth()->user()->turnos()->findOrFail($id);
+
+        if (! $turno->atencion) {
+            abort(404);
+        }
+
+        return view('propietario.receta', compact('turno'));
+    }
+
+    public function recordatorios()
+    {
+        $recordatorios = auth()->user()->recordatorios()->orderBy('fecha')->get();
+
+        return view('propietario.recordatorios', compact('recordatorios'));
+    }
 }
